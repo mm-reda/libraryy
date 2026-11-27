@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول - مكتبة النور</title>
+<style>
+  :root { --ink:#1f2a44; --brass:#c89b3c; --paper:#f6f1e7; --err:#b3261e; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Segoe UI",Tahoma,Arial,sans-serif; min-height:100vh; display:grid; place-items:center; background:#e9e6df; padding:16px; color:var(--ink); }
+  .box { width:100%; max-width:860px; display:grid; grid-template-columns:1fr 1fr; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 10px 40px rgba(31,42,68,.18); }
+
+  /* الجانب الكحلي */
+  .side { background:var(--ink); color:var(--paper); padding:40px 28px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; }
+  .side svg { width:130px; height:130px; }
+  .side h2 { font-size:1.8rem; }
+  .side p { opacity:.75; line-height:1.8; font-size:.95rem; }
+
+  /* الفورم */
+  form { padding:44px 36px; display:flex; flex-direction:column; gap:16px; justify-content:center; }
+  form h1 { font-size:1.5rem; }
+  .sub { color:#6b7280; font-size:.9rem; margin-top:-8px; }
+  label { font-size:.9rem; font-weight:600; display:block; margin-bottom:6px; }
+  .field { position:relative; }
+  input[type=text], input[type=password] { width:100%; padding:12px 14px; border:1.5px solid #d6d3cb; border-radius:10px; font-size:1rem; font-family:inherit; background:#fdfcf9; }
+  input:focus { outline:none; border-color:var(--brass); box-shadow:0 0 0 3px rgba(200,155,60,.25); }
+  .eye { position:absolute; left:10px; top:50%; transform:translateY(-50%); background:none; border:0; cursor:pointer; color:#6b7280; font-size:.85rem; font-family:inherit; }
+  .row { display:flex; justify-content:space-between; align-items:center; font-size:.88rem; }
+  .row a, .reg a { color:var(--ink); font-weight:600; }
+  .row label { display:flex; gap:6px; align-items:center; font-weight:400; margin:0; }
+  button.go { padding:13px; border:0; border-radius:10px; background:var(--ink); color:var(--paper); font-size:1.05rem; font-family:inherit; font-weight:600; cursor:pointer; }
+  button.go:hover { background:#2d3b5e; }
+  button.go:focus-visible, .eye:focus-visible { outline:3px solid var(--brass); outline-offset:2px; }
+  .msg { min-height:1.3em; font-size:.88rem; color:var(--err); }
+  .msg.ok { color:#2f6f62; }
+  .reg { text-align:center; font-size:.9rem; color:#6b7280; }
+
+  @media (max-width:700px) {
+    .box { grid-template-columns:1fr; }
+    .side { padding:24px; }
+    .side svg { width:80px; height:80px; }
+    .side p { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+
+  <div class="side">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path d="M36 184V92a64 64 0 0 1 128 0v92Z" fill="#f6f1e7"/>
+      <g stroke="#c89b3c" stroke-width="4" stroke-linecap="round">
+        <line x1="100" y1="40" x2="100" y2="50"/><line x1="74" y1="52" x2="80" y2="59"/>
+        <line x1="126" y1="52" x2="120" y2="59"/><line x1="62" y1="76" x2="71" y2="79"/>
+        <line x1="138" y1="76" x2="129" y2="79"/>
+      </g>
+      <circle cx="100" cy="82" r="14" fill="#c89b3c"/>
+      <path d="M100 160C84 146 62 144 48 148V110C62 106 84 108 100 122Z" fill="#1f2a44"/>
+      <path d="M100 160C116 146 138 144 152 148V110C138 106 116 108 100 122Z" fill="#1f2a44"/>
+      <path d="M95 122h10v38l-5-6-5 6Z" fill="#c89b3c"/>
+    </svg>
+    <h2>مكتبة النور</h2>
+    <p>استعير كتبك، تابع حجوزاتك، وكمّل قراءتك من حسابك.</p>
+  </div>
+
+  <form id="loginForm" novalidate>
+    <h1>تسجيل الدخول</h1>
+    <p class="sub">أهلًا بيك، ادخل بياناتك للمتابعة</p>
+
+    <div>
+      <label for="user">اسم المستخدم أو البريد</label>
+      <input type="text" id="user" autocomplete="username">
+    </div>
+
+    <div>
+      <label for="pass">كلمة المرور</label>
+      <div class="field">
+        <input type="password" id="pass" autocomplete="current-password">
+        <button type="button" class="eye" id="eye">إظهار</button>
+      </div>
+    </div>
+
+    <div class="row">
+      <label><input type="checkbox" id="remember"> تذكرني</label>
+      <a href="#">نسيت كلمة المرور؟</a>
+    </div>
+
+    <div class="msg" id="msg" role="alert"></div>
+    <button type="submit" class="go">دخول</button>
+    <p class="reg">معندكش حساب؟ <a href="#">سجّل دلوقتي</a></p>
+  </form>
+
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const user = document.getElementById('user');
+  const pass = document.getElementById('pass');
+  const msg  = document.getElementById('msg');
+  const eye  = document.getElementById('eye');
+
+  // إظهار / إخفاء كلمة المرور
+  eye.addEventListener('click', () => {
+    const show = pass.type === 'password';
+    pass.type = show ? 'text' : 'password';
+    eye.textContent = show ? 'إخفاء' : 'إظهار';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    msg.className = 'msg';
+
+    if (!user.value.trim()) { msg.textContent = 'اكتب اسم المستخدم أو البريد'; user.focus(); return; }
+    if (pass.value.length < 6) { msg.textContent = 'كلمة المرور لازم تكون 6 حروف على الأقل'; pass.focus(); return; }
+
+    // هنا تبعت البيانات للسيرفر (PHP مثلًا) بدل الرسالة دي
+    msg.className = 'msg ok';
+    msg.textContent = 'تمام! تم التحقق من البيانات ✔';
+  });
+</script>
+
+</body>
+</html>
